@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-family-script: "Dancing Script", cursive;
+  --color-page: #e8eef6;
+  --color-page-dark: #0c1222;
+  --color-accent-from: #f97316;
+  --color-accent-to: #ef4444;
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    @apply font-sans text-slate-800 dark:text-slate-100 min-h-screen;
+  }
+}
+
+.page-shell-light {
+  background:
+    radial-gradient(1200px 600px at 15% 10%, rgb(219 234 254 / 0.65), transparent 55%),
+    radial-gradient(900px 500px at 90% 80%, rgb(254 243 199 / 0.5), transparent 50%),
+    var(--color-page);
+}
+
+.page-shell-dark {
+  background:
+    radial-gradient(1000px 500px at 20% 0%, rgb(30 58 138 / 0.25), transparent 50%),
+    radial-gradient(800px 400px at 95% 90%, rgb(154 52 18 / 0.12), transparent 45%),
+    var(--color-page-dark);
+}
+
+@layer utilities {
+  .font-script {
+    font-family: var(--font-family-script);
+  }
+  .glass-panel {
+    @apply rounded-[1.75rem] border shadow-xl;
+    background: color-mix(in srgb, white 72%, transparent);
+    border-color: color-mix(in srgb, white 55%, transparent);
+    box-shadow: 0 25px 50px -12px rgb(15 23 42 / 0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+  .dark .glass-panel {
+    background: color-mix(in srgb, rgb(30 41 59) 65%, transparent);
+    border-color: color-mix(in srgb, white 12%, transparent);
+    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.35);
+  }
+  .gradient-accent {
+    background: linear-gradient(135deg, var(--color-accent-from), var(--color-accent-to));
+  }
+  .text-gradient-accent {
+    background: linear-gradient(135deg, var(--color-accent-from), var(--color-accent-to));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
