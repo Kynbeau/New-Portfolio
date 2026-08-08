@@ -5,10 +5,13 @@
 @theme {
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-family-script: "Dancing Script", cursive;
-  --color-page: #e8eef6;
-  --color-page-dark: #0c1222;
-  --color-accent-from: #f97316;
-  --color-accent-to: #ef4444;
+  --color-page: #f8fafc;
+  --color-page-dark: #020617;
+  --color-accent-from: #1e40af;
+  --color-accent-mid: #3b82f6;
+  --color-accent-to: #06b6d4;
+  --color-sidebar: #0f172a;
+  --color-sidebar-border: rgb(59 130 246 / 0.25);
 }
 
 @layer base {
@@ -22,15 +25,15 @@
 
 .page-shell-light {
   background:
-    radial-gradient(1200px 600px at 15% 10%, rgb(219 234 254 / 0.65), transparent 55%),
-    radial-gradient(900px 500px at 90% 80%, rgb(254 243 199 / 0.5), transparent 50%),
+    radial-gradient(1200px 600px at 10% 5%, rgb(191 219 254 / 0.6), transparent 60%),
+    radial-gradient(1000px 500px at 90% 95%, rgb(165 180 252 / 0.5), transparent 55%),
     var(--color-page);
 }
 
 .page-shell-dark {
   background:
-    radial-gradient(1000px 500px at 20% 0%, rgb(30 58 138 / 0.25), transparent 50%),
-    radial-gradient(800px 400px at 95% 90%, rgb(154 52 18 / 0.12), transparent 45%),
+    radial-gradient(1000px 500px at 20% 0%, rgb(30 64 175 / 0.35), transparent 55%),
+    radial-gradient(800px 400px at 80% 90%, rgb(6 182 212 / 0.15), transparent 50%),
     var(--color-page-dark);
 }
 
@@ -38,26 +41,69 @@
   .font-script {
     font-family: var(--font-family-script);
   }
+
   .glass-panel {
-    @apply rounded-[1.75rem] border shadow-xl;
-    background: color-mix(in srgb, white 72%, transparent);
-    border-color: color-mix(in srgb, white 55%, transparent);
-    box-shadow: 0 25px 50px -12px rgb(15 23 42 / 0.08);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    @apply rounded-3xl border shadow-2xl;
+    background: color-mix(in srgb, white 85%, transparent);
+    border-color: color-mix(in srgb, rgb(148 163 184) 25%, transparent);
+    box-shadow: 0 30px 60px -15px rgb(15 23 42 / 0.12);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
   }
+
   .dark .glass-panel {
-    background: color-mix(in srgb, rgb(30 41 59) 65%, transparent);
-    border-color: color-mix(in srgb, white 12%, transparent);
-    box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.35);
+    background: color-mix(in srgb, rgb(15 23 42) 80%, transparent);
+    border-color: color-mix(in srgb, rgb(59 130 246) 20%, transparent);
+    box-shadow: 0 30px 60px -15px rgb(0 0 0 / 0.55);
   }
+
+  .sidebar-panel {
+    @apply rounded-3xl border shadow-2xl overflow-hidden;
+    width: 300px;
+    max-width: 100%;
+    background: linear-gradient(180deg, rgb(15 23 42) 0%, rgb(2 6 23) 100%);
+    border-color: var(--color-sidebar-border);
+    box-shadow:
+      0 30px 60px -15px rgb(0 0 0 / 0.6),
+      inset 0 1px 0 rgb(255 255 255 / 0.06);
+  }
+
+  .sidebar-panel-light {
+    @apply rounded-3xl border shadow-xl overflow-hidden;
+    width: 300px;
+    max-width: 100%;
+    background: linear-gradient(180deg, rgb(248 250 252) 0%, rgb(241 245 249) 100%);
+    border-color: color-mix(in srgb, rgb(59 130 246) 22%, transparent);
+    box-shadow: 0 30px 60px -15px rgb(15 23 42 / 0.15);
+  }
+
   .gradient-accent {
-    background: linear-gradient(135deg, var(--color-accent-from), var(--color-accent-to));
+    background: linear-gradient(135deg, var(--color-accent-from), var(--color-accent-mid), var(--color-accent-to));
   }
+
   .text-gradient-accent {
     background: linear-gradient(135deg, var(--color-accent-from), var(--color-accent-to));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+  }
+
+  .photo-ring {
+    background: linear-gradient(135deg, #1e40af, #3b82f6, #06b6d4);
+    padding: 4px;
+  }
+
+  .content-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(59 130 246 / 0.4) transparent;
+  }
+
+  .content-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  .content-scroll::-webkit-scrollbar-thumb {
+    background: rgb(59 130 246 / 0.4);
+    border-radius: 999px;
   }
 }

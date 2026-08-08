@@ -9,13 +9,13 @@ const fadeUp = {
 };
 
 const sectionTitle = "text-lg font-bold uppercase tracking-wide text-slate-900 dark:text-white";
-const rule = "mt-2 h-px max-w-xs bg-gradient-to-r from-orange-400 via-red-400 to-transparent opacity-80";
+const rule = "mt-2 h-px max-w-xs bg-gradient-to-r from-blue-600 via-sky-400 to-transparent opacity-80";
 const body = "leading-relaxed text-slate-600 dark:text-slate-300";
 
 function tabNavClass(isActive) {
   return `rounded-xl px-3 py-2 text-sm font-medium transition ${
     isActive
-      ? "gradient-accent text-white shadow shadow-orange-500/25"
+      ? "gradient-accent text-white shadow shadow-blue-500/25"
       : "border border-slate-200/90 bg-white/60 text-slate-700 hover:bg-white dark:border-white/10 dark:bg-white/5 dark:text-slate-200"
   }`;
 }
@@ -29,7 +29,8 @@ function ProjectsPage({ mode }) {
         <h2 className={sectionTitle}>Projects</h2>
         <div className={rule} />
         <p className={`mt-3 max-w-2xl text-sm ${body}`}>
-          Repositories are on GitHub; design prototypes are Figma concepts. Switch tabs to avoid long scrolling.
+          Real systems I built end-to-end—CHODAMS spans web and mobile, and ProjectPulse covers team task workflows.
+          Repositories are on GitHub; design prototypes are Figma concepts.
         </p>
       </div>
 

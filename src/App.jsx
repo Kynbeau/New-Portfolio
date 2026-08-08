@@ -14,34 +14,47 @@ import {
 function App() {
   const [dark, setDark] = useState(() => {
     if (typeof window === "undefined") return false;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+    // Check if user has saved preference
+    const savedTheme = localStorage.getItem("theme");
+    if (savedTheme) {
+      return savedTheme === "dark";
+    }
+    // Default to light mode
+    return false;
   });
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
+    // Save user preference to localStorage
+    if (typeof window !== "undefined") {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    }
   }, [dark]);
 
   return (
     <div
-      className={`min-h-screen px-4 py-6 md:px-8 md:py-10 transition-colors duration-300 ${
+      className={`min-h-screen px-4 py-5 transition-colors duration-300 md:px-6 md:py-6 lg:px-8 ${
         dark ? "page-shell-dark" : "page-shell-light"
       }`}
     >
-      <div className="max-w-6xl mx-auto space-y-8">
+      <div className="mx-auto max-w-6xl space-y-6">
         <header className="flex items-center justify-between gap-4">
-          <div className="flex items-baseline gap-2 select-none">
-            <span className="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
-              Ken
-            </span>
-            <span className="font-script text-2xl md:text-4xl text-gradient-accent font-semibold">
+          <div className="select-none">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-slate-500 dark:text-sky-400/70">
               Portfolio
-            </span>
+            </p>
+            <div className="flex items-baseline gap-2">
+              <span className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white md:text-3xl">
+                Kent Aguhob
+              </span>
+              <span className="text-gradient-accent text-2xl font-semibold md:text-3xl">Developer</span>
+            </div>
           </div>
 
           <button
             type="button"
             onClick={() => setDark((d) => !d)}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/40 bg-white/50 text-slate-800 shadow-md backdrop-blur-md transition hover:scale-105 dark:border-white/10 dark:bg-slate-800/60 dark:text-amber-200"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-sky-200/70 bg-white/60 text-slate-700 shadow-md backdrop-blur-md transition hover:scale-105 dark:border-sky-500/20 dark:bg-slate-900/70 dark:text-sky-300"
             aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
           >
             {dark ? (
@@ -56,11 +69,14 @@ function App() {
           </button>
         </header>
 
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-[minmax(0,320px)_1fr] lg:gap-8">
-          <Sidebar />
-          <div className="glass-panel flex h-full min-h-0 flex-col p-5 md:p-8">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
+          <div className="lg:sticky lg:top-6 lg:shrink-0 lg:self-start">
+            <Sidebar />
+          </div>
+
+          <div className="glass-panel flex min-h-[min(720px,calc(100vh-7rem))] min-w-0 flex-1 flex-col p-5 md:p-7 lg:max-h-[calc(100vh-7rem)]">
             <PortfolioNav />
-            <div className="min-h-0 flex-1 overflow-y-auto pr-1">
+            <div className="content-scroll min-h-0 flex-1 overflow-y-auto pr-1">
               <Routes>
                 <Route path="/" element={<HomeSection />} />
                 <Route path="/skills" element={<SkillsSection />} />

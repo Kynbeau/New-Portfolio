@@ -1,5 +1,114 @@
 /** Email used for the contact form (mailto). Keep in sync with sidebar if you change it. */
-export const CONTACT_EMAIL = "Kent.andrey.aguhob@gmail.com";
+export const CONTACT_EMAIL = "kent.andrey.aguhob@gmail.com";
+
+export const profile = {
+  name: "Kent Andrey F. Aguhob",
+  title: "Full-Stack Developer",
+  location: "Digos City, Davao del Sur, PH",
+  phone: "+63 994 506 8423",
+  openToWork: true,
+  graduation: "July 2026",
+  gwa: "3.51 / 4.0",
+  summary:
+    "Full-stack developer with real-world experience building production-ready systems like CHoDaMS—a web and mobile housing data management system for the Digos City Housing and Relocation Office. Skilled in React, PHP/Laravel, Node.js, Flutter, and database design, with a track record of solving real problems through technology.",
+  highlights: [
+    { label: "Built CHoDaMS", value: "Web + Mobile" },
+    { label: "Graduating", value: "July 2026" },
+    { label: "Recent internship", value: "NZ · 2026" },
+    { label: "Core stack", value: "PHP · Flutter · JS" },
+  ],
+};
+
+export const skillGroups = [
+  {
+    title: "Front-End",
+    skills: ["HTML", "CSS", "JavaScript", "Bootstrap", "TailwindCSS", "React"],
+  },
+  {
+    title: "Back-End",
+    skills: ["PHP", "RESTful APIs", "Node.js", "Laravel"],
+  },
+  {
+    title: "Mobile",
+    skills: ["Flutter", "Dart"],
+  },
+  {
+    title: "Database",
+    skills: ["MariaDB", "SQLite", "Database Design"],
+  },
+  {
+    title: "Other",
+    skills: ["GPS Geotagging", "OpenStreetMap", "Leaflet", "Git", "Role-Based Auth"],
+  },
+];
+
+export const softSkills = [
+  "Problem-solving & logical thinking",
+  "Attention to detail",
+  "Adaptability in technical tasks",
+  "Team collaboration",
+];
+
+export const experience = [
+  {
+    id: "epathways-intern",
+    role: "IT Intern – Graphic Design & Digital Operations",
+    company: "ePathways New Zealand & Exalt Property Accommodation",
+    location: "Auckland, New Zealand",
+    period: "March – June 2026",
+    type: "Internship",
+    bullets: [
+      "Designed marketing visuals, posters, and listing graphics in Canva for accommodation and course promotions.",
+      "Managed and distributed accommodation listings across Facebook groups, Meta Business Suite, and Instagram.",
+      "Configured and migrated email templates in the LazyMagnet platform to improve layout and deliverability.",
+      "Built and updated online forms in Google Forms for tenant data collection and screening.",
+      "Encoded and proofread academic program details in the company admin system to ensure data accuracy.",
+      "Assisted in data migration and system testing of the Exalt accommodation website.",
+    ],
+  },
+  {
+    id: "bing-listing",
+    role: "Business Listing Associate",
+    company: "Freelance",
+    location: "Online · Work-from-Home",
+    period: "2020",
+    type: "Freelance",
+    bullets: [
+      "Collected and verified geographic location data for multiple business listings.",
+      "Recorded coordinates and property details in spreadsheets with consistent accuracy.",
+      "Created and managed business entries through Bing Places for Business.",
+      "Handled OTP verification using virtual phone lines to complete listing approvals.",
+      "Maintained daily task quotas while ensuring correctness and timely submission.",
+    ],
+  },
+];
+
+export const education = [
+  {
+    id: "bsit",
+    degree: "Bachelor of Science in Information Technology",
+    school: "University of Mindanao Digos College",
+    location: "Roxas Avenue, Digos City, Davao del Sur",
+    period: "2022 – July 2026",
+    note: "General Weighted Average (GWA): 3.51 / 4.0",
+  },
+  {
+    id: "shs",
+    degree: "Accountancy, Business, and Management",
+    school: "Senior High School in Digos City",
+    location: "Igpit, Digos City, Davao del Sur",
+    period: "2020 – 2022",
+    note: "With Honors",
+  },
+  {
+    id: "css",
+    degree: "Technical Vocational Education – Computer Systems Servicing (CSS)",
+    school: "Digos City National High School",
+    location: "Rizal Avenue, Digos City, Davao del Sur",
+    period: "2016 – 2020",
+    note: "With Honors",
+  },
+];
 
 /**
  * Certificate PDFs in /public/certificates/
@@ -82,7 +191,7 @@ export function certificateFileUrl(filename) {
 
 /** Resume PDF in /public/resume/ (URL-safe encoding for spaces/parentheses). */
 export function resumeFileUrl() {
-  const filename = "Resume-Aguhob (6).pdf";
+  const filename = "Kent_Andrey_Aguhob_Resume.pdf";
   let base = import.meta.env.BASE_URL || "/";
   if (!base.endsWith("/")) base = `${base}/`;
   const path = `${base}resume/${encodeURIComponent(filename)}`;
@@ -95,28 +204,24 @@ export function resumeFileUrl() {
 /** Repositories with live GitHub links */
 export const repoProjects = [
   {
-    id: "chodams-web",
-    title: "CHODAMS",
+    id: "chodams",
+    title: "CHoDaMS",
     subtitle: "City Housing Data Management System",
-    category: "Web Application",
+    category: "Full-Stack System",
+    featured: true,
     description:
-      "Web app for Digos City Housing: field surveys, validator capture, admin review—digital workflow instead of paper.",
-    tech: ["Laravel", "Inertia", "React", "Vite", "Tailwind CSS", "PHP", "JavaScript", "MySQL"],
+      "Web and mobile housing data management system built for the Digos City Housing & Relocation Office (DCHRO). Digitized manual paper-based processes for applicant profiling, scoring, and beneficiary management.",
+    highlights: [
+      "Built for Digos City Government",
+      "Web app + Android mobile app",
+      "Offline-first field data collection",
+      "Automatic scoring & classification",
+      "GPS mapping & geotagging",
+      "Role-based access control",
+    ],
+    tech: ["HTML", "CSS", "JavaScript", "PHP", "RESTful APIs", "MariaDB", "Flutter", "Dart", "SQLite", "OpenStreetMap", "Leaflet"],
     repoUrl: "https://github.com/Kynbeau/Chodams",
-    bannerClass: "from-emerald-600 to-emerald-800",
-    bannerIcon: "house",
-    iconColor: "text-white",
-  },
-  {
-    id: "chodams-mobile",
-    title: "CHODAMS Mobile",
-    subtitle: "City Housing App",
-    category: "Mobile Application",
-    description:
-      "Flutter mobile app for on-site CHODAMS data capture and faster field workflows.",
-    tech: ["Flutter", "Dart"],
-    repoUrl: "https://github.com/Kynbeau/Chodamsapp",
-    bannerClass: "from-emerald-600 to-teal-800",
+    bannerClass: "from-blue-700 to-cyan-600",
     bannerIcon: "house",
     iconColor: "text-white",
   },
@@ -126,7 +231,12 @@ export const repoProjects = [
     subtitle: "Student Project Creator & Task Tracking",
     category: "Mobile Application",
     description:
-      "Android Studio app for teams: create projects, assign tasks, deadlines, and track progress.",
+      "Android app for student teams—create group projects, assign tasks, track deadlines, and monitor progress in one place.",
+    highlights: [
+      "Group project creation & task assignment",
+      "Deadline tracking with progress monitoring",
+      "Built for collaborative student workflows",
+    ],
     tech: ["Android Studio", "Java", "XML"],
     repoUrl: "https://github.com/Kynbeau/ProjectPulse",
     bannerClass: "from-sky-500 to-blue-700",

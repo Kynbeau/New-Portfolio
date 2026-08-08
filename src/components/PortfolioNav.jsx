@@ -37,8 +37,8 @@ const items = [
 function linkClass(isActive) {
   return `flex items-center gap-1.5 rounded-xl px-2.5 py-2 text-xs font-medium transition sm:px-3 sm:text-sm ${
     isActive
-      ? "gradient-accent text-white shadow-md shadow-orange-500/30"
-      : "text-slate-500 hover:bg-white/50 dark:text-slate-400 dark:hover:bg-white/5"
+      ? "gradient-accent text-white shadow-md shadow-blue-500/25"
+      : "text-slate-500 hover:bg-sky-50 dark:text-slate-400 dark:hover:bg-sky-500/10"
   }`;
 }
 
