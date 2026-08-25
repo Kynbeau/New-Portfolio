@@ -179,7 +179,7 @@ export function HomeSection() {
             {profile.openToWork ? (
               <span className="inline-flex items-center gap-2 rounded-full border border-sky-300/80 bg-sky-50 px-3 py-1 text-xs font-semibold text-blue-800 dark:border-sky-500/30 dark:bg-sky-950/40 dark:text-sky-200">
                 <span className="h-2 w-2 rounded-full bg-sky-500 animate-pulse" aria-hidden />
-                Open to work · Graduating {profile.graduation}
+                Open to work · Graduated {profile.graduation}
               </span>
             ) : null}
             <h2 className="text-xl font-bold leading-tight text-slate-900 dark:text-white md:text-2xl">

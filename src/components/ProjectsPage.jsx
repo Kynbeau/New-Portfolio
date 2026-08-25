@@ -53,11 +53,6 @@ function ProjectsPage({ mode }) {
         </section>
       ) : (
         <section className="space-y-4">
-          <p className={`text-sm ${body}`}>
-            Figma-based concepts. Prototype links can be added in{" "}
-            <code className="rounded bg-slate-100 px-1 text-xs dark:bg-slate-800">src/data/portfolio.js</code> when you
-            publish demos.
-          </p>
           <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
             {prototypeProjects.map(({ id, ...p }) => (
               <ProjectCard key={id} {...p} />

@@ -16,6 +16,9 @@ const icons = {
   leaf: (
     <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95.37C8.02 17.38 9.5 13.5 12 12c2.5 1.5 3.98 5.38 5.33 10.37l.95-.37 1.89-.66C18.1 16.17 16 10 7 8c0 0 6-4 10-4z" />
   ),
+  hotel: (
+    <path d="M7 13c1.66 0 3-1.34 3-3S8.66 7 7 7s-3 1.34-3 3 1.34 3 3 3zm12-6h-8v7H3V5H1v15h2v-3h18v3h2v-9c0-2.21-1.79-4-4-4zM19 12h-8v-2h8v2z" />
+  ),
 };
 
 function ProjectCard({
@@ -27,7 +30,9 @@ function ProjectCard({
   tech,
   featured,
   repoUrl,
+  repoUrlMobile,
   prototypeUrl,
+  bannerImage,
   bannerClass,
   bannerIcon = "house",
   iconColor = "text-white",
@@ -44,18 +49,27 @@ function ProjectCard({
       whileHover={{ y: -4, transition: { duration: 0.2 } }}
       className="flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-lg transition-shadow hover:shadow-2xl dark:border-slate-800 dark:bg-slate-900/80"
     >
-      <div
-        className={`relative flex h-36 items-center justify-center bg-gradient-to-br ${bannerClass} px-4`}
-      >
-        <svg
-          className={`h-16 w-16 opacity-90 ${iconColor}`}
-          fill="currentColor"
-          viewBox="0 0 24 24"
-          aria-hidden
+      {bannerImage ? (
+        <div
+          className="relative h-40 w-full bg-slate-200 bg-cover bg-top dark:bg-slate-800"
+          style={{ backgroundImage: `url(${bannerImage})` }}
         >
-          {Icon}
-        </svg>
-      </div>
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+        </div>
+      ) : (
+        <div
+          className={`relative flex h-36 items-center justify-center bg-gradient-to-br ${bannerClass} px-4`}
+        >
+          <svg
+            className={`h-16 w-16 opacity-90 ${iconColor}`}
+            fill="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden
+          >
+            {Icon}
+          </svg>
+        </div>
+      )}
 
       <div className="flex flex-1 flex-col p-6">
         <h3 className="text-xl font-bold leading-tight text-slate-900 dark:text-white">
@@ -103,16 +117,28 @@ function ProjectCard({
           ))}
         </div>
 
-        <div className="mt-6">
+        <div className="mt-auto pt-6 space-y-2">
           {isRepo ? (
-            <a
-              href={repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="gradient-accent block w-full rounded-2xl py-3 text-center text-sm font-bold text-white shadow-lg shadow-blue-500/30 transition hover:brightness-110"
-            >
-              View Repository
-            </a>
+            <>
+              <a
+                href={repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="gradient-accent block w-full rounded-2xl py-3 text-center text-sm font-bold text-white shadow-lg shadow-blue-500/30 transition hover:brightness-110"
+              >
+                {repoUrlMobile ? "View Web Repository" : "View Repository"}
+              </a>
+              {repoUrlMobile ? (
+                <a
+                  href={repoUrlMobile}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full rounded-2xl border-2 border-blue-400 bg-white py-3 text-center text-sm font-bold text-blue-700 transition hover:bg-blue-50 dark:border-cyan-500/40 dark:bg-slate-900 dark:text-sky-300 dark:hover:bg-slate-800"
+                >
+                  View Mobile Repository
+                </a>
+              ) : null}
+            </>
           ) : hasProtoLink ? (
             <a
               href={prototypeUrl}
