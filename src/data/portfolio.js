@@ -3,42 +3,67 @@ export const CONTACT_EMAIL = "kent.andrey.aguhob@gmail.com";
 
 export const profile = {
   name: "Kent Andrey F. Aguhob",
-  title: "Full-Stack Developer",
+  title: "Full-Stack Developer & Digital Operations Specialist",
   location: "Digos City, Davao del Sur, PH",
   phone: "+63 994 506 8423",
   openToWork: true,
   graduation: "July 2026",
   gwa: "3.51 / 4.0",
   summary:
-    "Full-stack developer with real-world experience building production-ready systems like CHoDaMS—a web and mobile housing data management system for the Digos City Housing and Relocation Office. Skilled in React, PHP/Laravel, Node.js, Flutter, and database design, with a track record of solving real problems through technology.",
+    "BS Information Technology graduate and detail-oriented full-stack developer with 4+ months of hands-on professional experience in digital operations, remote admin work, data entry, client communication, social media management, and web system testing. Skilled in React, PHP/Laravel, Flutter, database design, and digital marketing operations — with a track record of building production-ready web systems like CHoDaMS and efficiently managing real company workflows end-to-end. Able to transition smoothly between software development, virtual assistance, data encoding, and social media roles.",
   highlights: [
     { label: "Built CHoDaMS", value: "Web + Mobile" },
     { label: "Graduated", value: "July 2026" },
-    { label: "Recent internship", value: "NZ · 2026" },
+    { label: "4+ Months Remote", value: "ePathways NZ" },
     { label: "Core stack", value: "React · Laravel · Flutter" },
   ],
 };
 
 export const skillGroups = [
   {
-    title: "Front-End",
+    title: "Front-End Development",
     skills: ["HTML", "CSS", "JavaScript", "Bootstrap", "TailwindCSS", "React"],
   },
   {
-    title: "Back-End",
+    title: "Back-End Development",
     skills: ["PHP", "RESTful APIs", "Node.js", "Laravel"],
   },
   {
-    title: "Mobile",
-    skills: ["Flutter", "Dart"],
+    title: "Mobile Development",
+    skills: ["Flutter", "Dart", "Java", "Android Studio"],
   },
   {
-    title: "Database",
-    skills: ["MariaDB", "SQLite", "Database Design"],
+    title: "Databases",
+    skills: ["MariaDB", "MySQL", "SQLite", "Database Design"],
   },
   {
-    title: "Other",
-    skills: ["GPS Geotagging", "OpenStreetMap", "Leaflet", "Git", "Role-Based Auth"],
+    title: "Digital Operations & VA Tools",
+    skills: [
+      "Canva",
+      "Meta Business Suite",
+      "LazyMagnet",
+      "Google Workspace",
+      "Google Forms",
+      "Microsoft Excel",
+      "Microsoft Word",
+    ],
+  },
+  {
+    title: "Core Skills (All Roles)",
+    skills: [
+      "Data Entry & Encoding",
+      "Email Template Design",
+      "Social Media Management",
+      "Content Scheduling",
+      "Client Inquiry Handling",
+      "Proofreading & QA",
+      "System & Website Testing",
+      "GPS Geotagging",
+      "OpenStreetMap",
+      "Leaflet",
+      "Git / GitHub",
+      "Role-Based Auth",
+    ],
   },
 ];
 
@@ -51,34 +76,36 @@ export const softSkills = [
 
 export const experience = [
   {
-    id: "epathways-intern",
-    role: "IT Intern – Graphic Design & Digital Operations",
-    company: "ePathways New Zealand & Exalt Property Accommodation",
-    location: "Auckland, New Zealand",
+    id: "epathways-role",
+    role: "Digital Operations & Administrative Assistant",
+    company: "ePathways New Zealand & Exalt Auckland Accommodation",
+    location: "Remote / Work-from-Home · Auckland, NZ",
     period: "March – June 2026",
-    type: "Internship",
+    type: "Contract · Remote",
     bullets: [
-      "Designed marketing visuals, posters, and listing graphics in Canva for accommodation and course promotions.",
-      "Managed and distributed accommodation listings across Facebook groups, Meta Business Suite, and Instagram.",
-      "Configured and migrated email templates in the LazyMagnet platform to improve layout and deliverability.",
-      "Built and updated online forms in Google Forms for tenant data collection and screening.",
-      "Encoded and proofread academic program details in the company admin system to ensure data accuracy.",
-      "Assisted in data migration and system testing of the Exalt accommodation website.",
+      "Performed data entry and data management by transferring information from Excel spreadsheets into company systems and the LazyMagnet platform.",
+      "Researched and verified New Zealand school, university, academic program, accommodation, pricing, and related information to ensure records were complete and accurate.",
+      "Redesigned and updated email templates, including entering program-specific information from spreadsheets into email content.",
+      "Managed Exalt Auckland Accommodation social media activities, including creating and posting property listings, distributing listings in relevant Facebook groups, and scheduling posts through Meta Business Suite.",
+      "Responded directly to prospective clients regarding accommodation inquiries, provided room and property information, gathered required details, and guided clients through the appropriate forms before coordinating with the team.",
+      "Created promotional posters, property listing graphics, and branded visual materials using Canva and AI-assisted image generation tools.",
+      "Performed proofreading and quality assurance on entered information, checking for incorrect, missing, outdated, or inconsistent data and identifying records requiring correction or updates.",
+      "Assisted with website and system testing by testing newly implemented features, identifying missing information or functionality, reporting issues, and verifying requested changes.",
+      "Collaborated with a fellow system developer by contributing ideas, identifying missing features, suggesting improvements, and providing feedback throughout system development.",
     ],
   },
   {
     id: "bing-listing",
     role: "Business Listing Associate",
     company: "Freelance",
-    location: "Online · Work-from-Home",
+    location: "Remote · Work-from-Home",
     period: "2020",
     type: "Freelance",
     bullets: [
       "Collected and verified geographic location data for multiple business listings.",
-      "Recorded coordinates and property details in spreadsheets with consistent accuracy.",
+      "Recorded coordinates and property details in spreadsheets while maintaining accuracy and consistency.",
       "Created and managed business entries through Bing Places for Business.",
-      "Handled OTP verification using virtual phone lines to complete listing approvals.",
-      "Maintained daily task quotas while ensuring correctness and timely submission.",
+      "Completed verification procedures and maintained required daily task quotas while ensuring accurate submissions.",
     ],
   },
 ];
@@ -191,7 +218,7 @@ export function certificateFileUrl(filename) {
 
 /** Resume PDF in /public/resume/ (URL-safe encoding for spaces/parentheses). */
 export function resumeFileUrl() {
-  const filename = "Kent_Andrey_Aguhob_Resume.pdf";
+  const filename = "Kent_Andrey_Aguhob_Resume_Final (1).pdf";
   let base = import.meta.env.BASE_URL || "/";
   if (!base.endsWith("/")) base = `${base}/`;
   const path = `${base}resume/${encodeURIComponent(filename)}`;
@@ -251,16 +278,16 @@ export const repoProjects = [
   {
     id: "projectpulse",
     title: "ProjectPulse",
-    subtitle: "Student Project Creator & Task Tracking",
+    subtitle: "Team Project & Task Tracking App",
     category: "Mobile Application",
     description:
-      "Android app for student teams—create group projects, assign tasks, track deadlines, and monitor progress in one place.",
+      "Native Android task tracking app for teams—create group projects, assign tasks, track deadlines, and monitor progress in one place with Firebase-backed authentication.",
     highlights: [
       "Group project creation & task assignment",
       "Deadline tracking with progress monitoring",
-      "Built for collaborative student workflows",
+      "Firebase authentication & realtime database",
     ],
-    tech: ["Android Studio", "Java", "XML"],
+    tech: ["Android Studio", "Java", "XML", "Firebase"],
     repoUrl: "https://github.com/Kynbeau/ProjectPulse",
     bannerClass: "from-sky-500 to-blue-700",
     bannerIcon: "school",

@@ -43,8 +43,8 @@ const services = [
     ),
   },
   {
-    title: "Digital Operations",
-    desc: "Marketing visuals, listings, forms, and platform migrations—experience from a recent IT internship in Auckland.",
+    title: "Digital Operations & VA",
+    desc: "Data entry, social media management, email template setup, client inquiries, and QA/verification—4+ months professional remote experience with a New Zealand company.",
     iconBg: "bg-sky-100/90 dark:bg-sky-500/20",
     iconColor: "text-sky-600 dark:text-sky-300",
     icon: (
@@ -62,78 +62,187 @@ const sectionTitle = "text-lg font-bold uppercase tracking-wide text-slate-900 d
 const rule = "mt-2 h-px max-w-xs bg-gradient-to-r from-blue-600 via-sky-400 to-transparent opacity-80";
 const body = "leading-relaxed text-slate-600 dark:text-slate-300";
 
+const FORMSPREE_ENDPOINT = "https://formspree.io/f/mrpgpqqq";
+
 function ContactForm() {
   const [subject, setSubject] = useState("");
   const [fromEmail, setFromEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState("idle"); // idle | submitting | success | error
+  const [honeypot, setHoneypot] = useState(""); // anti-spam
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
-    const bodyText = `From: ${fromEmail}\n\n${message}`;
-    const url = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
-    window.location.href = url;
+
+    if (honeypot) return; // spambot detected
+    if (status === "submitting") return;
+
+    setStatus("submitting");
+    try {
+      const res = await fetch(FORMSPREE_ENDPOINT, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          subject: subject || "New inquiry from portfolio",
+          email: fromEmail,
+          message: message,
+        }),
+      });
+      if (res.ok) {
+        setStatus("success");
+        setSubject("");
+        setFromEmail("");
+        setMessage("");
+        setTimeout(() => setStatus("idle"), 8000);
+      } else {
+        setStatus("error");
+        setTimeout(() => setStatus("idle"), 8000);
+      }
+    } catch (err) {
+      console.error(err);
+      setStatus("error");
+      setTimeout(() => setStatus("idle"), 8000);
+    }
   }
 
+  async function handleCopyEmail() {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  const smsUrl = `sms:${profile.phone.replace(/\s/g, "")}`;
+
   return (
-    <form onSubmit={handleSubmit} className="space-y-4">
-      <p className={`text-sm ${body}`}>
-        Hiring or collaborating? Add a subject, your email, and a message. Submit opens your mail app with everything
-        filled in—same address as in the sidebar ({CONTACT_EMAIL}).
-      </p>
-      <div>
-        <label htmlFor="contact-subject" className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
-          Subject
-        </label>
+    <div className="space-y-5">
+      <div className="grid gap-3 sm:grid-cols-3">
+        <div className="rounded-2xl border border-slate-200 bg-white p-4 text-center dark:border-white/10 dark:bg-slate-900/60">
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Email</p>
+          <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white break-all">{CONTACT_EMAIL}</p>
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            className="mt-2 w-full rounded-xl bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700 transition hover:bg-blue-100 dark:bg-blue-950/40 dark:text-blue-300 dark:hover:bg-blue-950/60"
+          >
+            {copied ? "✓ Copied!" : "Copy Email"}
+          </button>
+        </div>
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="rounded-2xl border border-slate-200 bg-white p-4 text-center transition hover:bg-slate-50 dark:border-white/10 dark:bg-slate-900/60 dark:hover:bg-slate-800/60"
+        >
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            Send Email
+          </p>
+          <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white">Mail App</p>
+          <p className="mt-2 rounded-xl bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+            Open Email Client →
+          </p>
+        </a>
+        <a
+          href={smsUrl}
+          className="rounded-2xl border border-slate-200 bg-white p-4 text-center transition hover:bg-slate-50 dark:border-white/10 dark:bg-slate-900/60 dark:hover:bg-slate-800/60"
+        >
+          <p className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">SMS / Call</p>
+          <p className="mt-1 text-sm font-bold text-slate-900 dark:text-white">{profile.phone}</p>
+          <p className="mt-2 rounded-xl bg-sky-50 px-3 py-2 text-xs font-semibold text-sky-700 dark:bg-sky-950/40 dark:text-sky-300">
+            Send SMS →
+          </p>
+        </a>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-4 border-t border-slate-200 pt-5 dark:border-white/10">
+        <div>
+          <p className={`text-sm ${body}`}>
+            Or fill in the form below — your message will be sent <span className="font-semibold">directly to my email inbox</span> and I&apos;ll reply within 24 hours.
+          </p>
+        </div>
+
         <input
-          id="contact-subject"
           type="text"
-          value={subject}
-          onChange={(e) => setSubject(e.target.value)}
-          required
-          placeholder="e.g. Junior developer role"
-          className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2.5 text-sm text-slate-900 outline-none ring-sky-400/0 transition focus:ring-2 dark:border-white/10 dark:bg-slate-900/80 dark:text-white"
+          name="_gotcha"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+          className="hidden"
+          aria-hidden="true"
         />
-      </div>
-      <div>
-        <label htmlFor="contact-from" className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
-          Your email
-        </label>
-        <input
-          id="contact-from"
-          type="email"
-          value={fromEmail}
-          onChange={(e) => setFromEmail(e.target.value)}
-          required
-          placeholder="you@example.com"
-          autoComplete="email"
-          className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2.5 text-sm text-slate-900 outline-none ring-sky-400/0 transition focus:ring-2 dark:border-white/10 dark:bg-slate-900/80 dark:text-white"
-        />
-      </div>
-      <div>
-        <label htmlFor="contact-message" className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
-          Message
-        </label>
-        <textarea
-          id="contact-message"
-          value={message}
-          onChange={(e) => setMessage(e.target.value)}
-          required
-          rows={5}
-          placeholder="Tell me about the role or project…"
-          className="w-full resize-y rounded-xl border border-slate-200 bg-white/80 px-3 py-2.5 text-sm text-slate-900 outline-none ring-orange-400/0 transition focus:ring-2 dark:border-white/10 dark:bg-slate-900/80 dark:text-white"
-        />
-      </div>
-      <button
-        type="submit"
-        className="w-full rounded-2xl bg-black py-3 text-sm font-semibold text-white transition hover:bg-slate-800 dark:bg-white dark:text-black dark:hover:bg-slate-200"
-      >
-        Open in email app
-      </button>
-      <p className="text-xs text-slate-500 dark:text-slate-400">
-        Uses your default mail client. For longer messages or attachments, email directly or connect a service like
-        Formspree later.
-      </p>
-    </form>
+
+        <div>
+          <label htmlFor="contact-subject" className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
+            Subject
+          </label>
+          <input
+            id="contact-subject"
+            type="text"
+            name="subject"
+            value={subject}
+            onChange={(e) => setSubject(e.target.value)}
+            required
+            placeholder="e.g. Junior developer role, VA position, project inquiry"
+            className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2.5 text-sm text-slate-900 outline-none ring-sky-400/0 transition focus:ring-2 dark:border-white/10 dark:bg-slate-900/80 dark:text-white"
+          />
+        </div>
+        <div>
+          <label htmlFor="contact-from" className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
+            Your email
+          </label>
+          <input
+            id="contact-from"
+            type="email"
+            name="email"
+            value={fromEmail}
+            onChange={(e) => setFromEmail(e.target.value)}
+            required
+            placeholder="you@example.com"
+            autoComplete="email"
+            className="w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2.5 text-sm text-slate-900 outline-none ring-sky-400/0 transition focus:ring-2 dark:border-white/10 dark:bg-slate-900/80 dark:text-white"
+          />
+        </div>
+        <div>
+          <label htmlFor="contact-message" className="mb-1.5 block text-xs font-medium text-slate-700 dark:text-slate-300">
+            Message
+          </label>
+          <textarea
+            id="contact-message"
+            name="message"
+            value={message}
+            onChange={(e) => setMessage(e.target.value)}
+            required
+            rows={5}
+            placeholder="Tell me about the role, responsibilities, expected timeline, or project details..."
+            className="w-full resize-y rounded-xl border border-slate-200 bg-white/80 px-3 py-2.5 text-sm text-slate-900 outline-none ring-orange-400/0 transition focus:ring-2 dark:border-white/10 dark:bg-slate-900/80 dark:text-white"
+          />
+        </div>
+
+        {status === "success" ? (
+          <div className="w-full rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-center text-sm font-semibold text-emerald-800 dark:border-emerald-800/40 dark:bg-emerald-950/30 dark:text-emerald-200">
+            ✅ Message sent successfully! I will get back to you within 24 hours. Thank you!
+          </div>
+        ) : status === "error" ? (
+          <div className="w-full rounded-2xl border border-red-200 bg-red-50 p-4 text-center text-sm font-semibold text-red-800 dark:border-red-800/40 dark:bg-red-950/30 dark:text-red-200">
+            ❌ Something went wrong. Please email me directly at {CONTACT_EMAIL} instead.
+          </div>
+        ) : null}
+
+        <button
+          type="submit"
+          disabled={status === "submitting"}
+          className="w-full rounded-2xl bg-black py-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60 disabled:cursor-not-allowed dark:bg-white dark:text-black dark:hover:bg-slate-200"
+        >
+          {status === "submitting" ? "⏳ Sending..." : "✅ Send Message Directly"}
+        </button>
+      </form>
+    </div>
   );
 }
 
@@ -358,7 +467,7 @@ export function CertificatesSection() {
         {certificates.map((c) => (
           <li key={c.filename}>
             <a
-              href={certificateFileUrl(c.filename)}
+            href={certificateFileUrl(c.filename)}
               target="_blank"
               rel="noopener noreferrer"
               className={`flex flex-wrap items-center justify-between gap-2 rounded-xl border px-4 py-3 text-sm transition hover:bg-white/60 dark:hover:bg-white/5 ${
@@ -437,7 +546,7 @@ export function ContactSection() {
         <h2 className={sectionTitle}>Contact</h2>
         <div className={rule} />
         <p className={`mt-3 text-sm ${body}`}>
-          Looking for a junior or internship role where I can contribute on real products. I reply quickly—reach out anytime.
+          Actively looking for Junior Developer, Virtual Assistant, Data Entry, SMM, and related roles. I reply quickly — reach out anytime.
         </p>
       </div>
       <ContactForm />
