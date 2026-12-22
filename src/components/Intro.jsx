@@ -1,6 +1,6 @@
 import { intro } from "../introConfig";
 import { useEffect, useRef, useState, useCallback } from "react";
-import { hero, sprite, virus } from "./sprites";
+import { flyingHero, sprite, virus } from "./sprites";
 
 const key = "kent:intro:v1";
 function shouldPlay() {
@@ -10,6 +10,58 @@ function shouldPlay() {
   } catch {
     return true;
   }
+}
+
+const { attack, colors, text, flight } = intro;
+const fireAt = attack.chargeStart + attack.chargeMs;
+const impactAt = fireAt + 90;
+const deletedAt = fireAt + attack.beamMs;
+const symbols = ["</>", "{ }", "01"];
+
+const enterAt = attack.chargeStart - flight.entryMs;
+const exitAt = deletedAt + flight.exitDelayMs;
+function curve(start, control, end, u) {
+  return start.map(
+    (v, i) => v * (1 - u) ** 2 + 2 * (1 - u) * u * control[i] + u * u * end[i],
+  );
+}
+function position(t) {
+  if (t < attack.chargeStart) {
+    const p = (t - enterAt) / flight.entryMs;
+    return curve(flight.start, flight.swoop, flight.hover, 1 - (1 - p) ** 2);
+  }
+  const [x, y] = flight.hover;
+  const bob = (ms) =>
+    1.4 * Math.sin(((ms - attack.chargeStart) * Math.PI) / 850);
+  if (t < exitAt) return [x, y + bob(t)];
+  const p = (t - exitAt) / flight.exitMs;
+  return curve([x, y + bob(exitAt)], flight.climb, flight.end, p * p);
+}
+
+function charge(c, rect, x, y, progress) {
+  c.save();
+  c.font = "bold 9px Pixel, monospace";
+  c.textAlign = "center";
+  c.textBaseline = "middle";
+  c.fillStyle = colors.orb;
+  symbols.forEach((symbol, i) => {
+    const angle = (i * 2 * Math.PI) / 3 + progress * 4.8;
+    const radius = 27 * (1 - progress) + 5;
+    c.globalAlpha = Math.min(1, (1 - progress) * 4);
+    c.fillText(
+      symbol,
+      Math.round(x + 9 * (1 - progress) + Math.cos(angle) * radius * 0.54),
+      Math.round(y + Math.sin(angle) * radius),
+    );
+  });
+  c.globalAlpha = 1;
+  c.shadowColor = colors.orb;
+  c.shadowBlur = 7;
+  const r = Math.round(2 + progress * 5);
+  rect(x - r, y - r + 2, 2 * r, 2 * r - 4, colors.orb);
+  rect(x - r + 2, y - r, 2 * r - 4, 2 * r, colors.orb);
+  rect(x - r / 2, y - r / 2, r, r, "white");
+  c.restore();
 }
 
 function battle(c, t) {
@@ -25,7 +77,9 @@ function battle(c, t) {
     return;
   }
   const step = Math.floor(t / 90);
-  const hit = t - 3100;
+  const hit = t - impactAt;
+  const vx = 148,
+    vy = 43;
   if (hit < 0) {
     for (let i = 0; i < 12; i++)
       rect(
@@ -33,42 +87,73 @@ function battle(c, t) {
         i * 7,
         3 + i * 2,
         1,
-        intro.colors.danger + "50",
+        colors.danger + "50",
       );
-    sprite(c, virus, 132 + ((step % 3) - 1) * 2, 31 + Math.sin(t / 95) * 2, 2);
-  }
-  if (t >= 1780) {
-    const x = Math.min(96, -32 + (t - 1780) * 0.115);
-    hero(
+    sprite(
       c,
-      x,
-      23 + (hit < -200 ? (step % 2) * 2 : 0),
-      hit < -200 ? step % 4 : 0,
+      virus,
+      vx - 16 + ((step % 3) - 1) * 2,
+      vy - 12 + Math.sin(t / 95) * 2,
       2,
     );
-    const angle = Math.min(0.72, -1.15 + Math.max(0, hit + 160) * 0.009);
-    for (let i = -4; i < 32; i++) {
-      rect(
-        x + 25 + i * Math.cos(angle),
-        49 + i * Math.sin(angle),
-        3,
-        3,
-        i < 0 ? "#ffa352" : i < 4 ? "#ffe28a" : mint,
-      );
-    }
-    if (Math.abs(hit) < 160) {
-      for (let i = 0; i < 40; i++) rect(123 + i, 64 - i, 6, 2, "white");
+  } else if (hit < 170) {
+    // Coarsen the same sprite into blocks, then flash before it breaks up.
+    const block = hit < 85 ? 2 : 3;
+    for (let i = 0; i < virus.length; i += block) {
+      for (let j = 0; j < virus[i].length; j += block) {
+        if (virus[i][j] === ".") continue;
+        rect(
+          vx - 16 + j * 2,
+          vy - 12 + i * 2,
+          block * 2 - 1,
+          block * 2 - 1,
+          hit > 105 ? "white" : colors.danger,
+        );
+      }
     }
   }
-  if (hit >= 0 && hit < 950) {
-    for (let i = 0; i < 38; i++) {
-      const r = hit * (0.025 + (i % 7) * 0.014);
+
+  if (t >= enterAt && t < exitAt + flight.exitMs) {
+    const [x, y] = position(t);
+    const boost = Math.max(
+      0,
+      (attack.chargeStart - t) / flight.entryMs,
+      (t - exitAt) / flight.exitMs,
+    );
+    flyingHero(c, x, y, 2, t, boost);
+    if (t >= attack.chargeStart && t < fireAt)
+      charge(
+        c,
+        rect,
+        x + 38,
+        y + 25,
+        (t - attack.chargeStart) / attack.chargeMs,
+      );
+    if (t >= fireAt && t < deletedAt) {
+      const length = Math.min(1, (t - fireAt) / 90) * (vx - x - 27);
+      const width = Math.max(
+        1,
+        Math.round(5 * Math.min(1, (deletedAt - t) / 140)),
+      );
+      c.save();
+      c.shadowColor = colors.beam;
+      c.shadowBlur = 6;
+      rect(x + 27, vy - width, length, 2 * width, colors.beam);
+      rect(x + 27, vy - 1, length, 2, "white");
+      c.restore();
+    }
+  }
+  if (hit >= 170 && hit < 920) {
+    const age = hit - 170;
+    for (let i = 0; i < 42; i++) {
+      const distance = age * (0.04 + (i % 7) * 0.015);
+      const size = Math.ceil((1 - age / 750) * (2 + (i % 3)));
       rect(
-        148 + Math.cos(i * 4) * r,
-        43 + Math.sin(i * 4) * r + hit * hit * 0.00005,
-        3,
-        3,
-        i % 2 ? mint : intro.colors.danger,
+        vx + Math.cos(i * 4) * distance,
+        vy + Math.sin(i * 4) * distance + age * age * 0.00006,
+        size,
+        size,
+        i % 3 === 0 ? colors.beam : i % 3 === 1 ? colors.danger : "white",
       );
     }
   }
@@ -103,26 +188,28 @@ function Battle({ finish }) {
     const ctx = canvas.current.getContext("2d");
     let frame;
     function tick(now) {
-      const t = Math.max(0, now - start) * (5150 / intro.durationMs);
-      if (t >= 5150 || motion.matches || !ctx) return finish();
+      const t = Math.max(0, now - start);
+      if (t >= intro.durationMs || motion.matches || !ctx) return finish();
       battle(ctx, t);
       const message =
         t < 850
-          ? intro.text.loading
+          ? text.loading
           : t < 1780
-            ? intro.text.infected
-            : t < 3100
-              ? intro.text.arrived
-              : t < 3950
-                ? intro.text.defeated
-                : intro.text.unlocked;
+            ? text.infected
+            : t < fireAt
+              ? text.arrived
+              : t < deletedAt
+                ? text.blast
+                : t < deletedAt + attack.deletedMs
+                  ? text.defeated
+                  : text.unlocked;
       if (label.current.textContent !== message)
         label.current.textContent = message;
       screen.current.className =
         "boot " +
-        (t >= 4650
+        (t >= intro.durationMs - 500
           ? "unlock"
-          : t >= 3100 && t < 3350
+          : t >= impactAt && t < impactAt + attack.shakeMs
             ? "shake"
             : t >= 850 && t < 1780
               ? "glitch"
@@ -143,7 +230,7 @@ function Battle({ finish }) {
         "--boot-bg": intro.colors.background,
         "--boot-accent": intro.colors.accent,
         "--boot-danger": intro.colors.danger,
-        "--door-ms": (intro.durationMs * 490) / 5150 + "ms",
+        "--door-ms": "490ms",
       }}
     >
       <canvas ref={canvas} width="240" height="90" aria-hidden="true" />
