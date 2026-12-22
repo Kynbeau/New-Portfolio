@@ -4,7 +4,7 @@ import { Link, useLocation, Navigate, Route, Routes } from "react-router-dom";
 import PortfolioNav from "./components/PortfolioNav";
 import ProjectsPage from "./components/ProjectsPage";
 import {
-  CertificatesSection,
+  AchievementsSection,
   ContactSection,
   ExperienceSection,
   HomeSection,
@@ -51,7 +51,7 @@ function App() {
       }
     });
     document
-      .querySelectorAll("main h2, .skill-card, .quest")
+      .querySelectorAll("main h2, .skill-card, .quest, .achievement")
       .forEach((node) => observer.observe(node));
     return () => observer.disconnect();
   }, [pathname]);
@@ -82,7 +82,7 @@ function App() {
               <Route path="/skills" element={<SkillsSection />} />
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/projects/prototypes" element={<ProjectsPage />} />
-              <Route path="/certificates" element={<CertificatesSection />} />
+              <Route path="/certificates" element={<AchievementsSection />} />
               <Route path="/experience" element={<ExperienceSection />} />
               <Route path="/contact" element={<ContactSection />} />
               <Route path="*" element={<Navigate to="/" replace />} />
