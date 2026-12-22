@@ -2,13 +2,14 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import Sidebar, { Resume } from "./Sidebar";
 import ProjectCard from "./ProjectCard";
+import AchievementIcon from "./AchievementIcon";
 import Skyline from "./Skyline";
 import {
   CONTACT_EMAIL,
   profile,
   experience,
   projects,
-  certificates,
+  achievements,
   skillGroups,
 } from "../data/portfolio";
 
@@ -249,22 +250,42 @@ export function SkillsSection() {
   );
 }
 
-export function CertificatesSection() {
+export function AchievementsSection() {
   return (
-    <div className="space-y-6">
-      <h2>Certifications</h2>
-      {certificates.map((c) => (
-        <a key={c.file} className="certificate" href={c.file}>
-          <span>
-            {c.title}
-            <small>Certiport / Pearson VUE, 2026</small>
-          </span>
-          <strong>PDF ↗</strong>
-        </a>
-      ))}
-    </div>
+    <section aria-labelledby="achievements-heading">
+      <h2 id="achievements-heading">Achievements</h2>
+      <div className="achievement-grid">
+        {achievements.map(({ title, description, icon, file }, index) => (
+          <article
+            key={title}
+            className="achievement"
+            style={{ "--delay": (index % 4) * 65 + "ms" }}
+          >
+            <div className="award-icon">
+              <AchievementIcon icon={icon} />
+            </div>
+            <div className="award-copy">
+              <div className="award-status">
+                <span className="award-tag">UNLOCKED</span>
+                <span className="award-toast" aria-hidden="true">
+                  ACHIEVEMENT UNLOCKED
+                </span>
+                {file && (
+                  <a href={file} aria-label={"Open PDF for " + title}>
+                    PDF ↗
+                  </a>
+                )}
+              </div>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
   );
 }
+
 export function ExperienceSection() {
   return (
     <div className="space-y-6">

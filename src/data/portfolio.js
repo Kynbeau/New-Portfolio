@@ -81,13 +81,51 @@ export const projects = [
   },
   { title: "ProjectPulse", description: "task assignment app, Firebase" },
 ];
-export const certificates = [
+
+// Use a title, description and icon for each unlock. A PDF file is optional.
+export const achievements = [
   {
     title: "IT Specialist - Databases",
+    description: "(Certiport / Pearson VUE, 2026)",
+    icon: "database",
     file: "/certificates/DATABASE%20CERT.pdf",
   },
   {
     title: "IT Specialist - HTML and CSS",
+    description: "(Certiport / Pearson VUE, 2026)",
+    icon: "code",
     file: "/certificates/html-css-cert.pdf",
+  },
+  {
+    title: "BS Information Technology Graduate:",
+    description:
+      "University of Mindanao Digos College (2026), GWA 3.51 / 4.0 (4.0 = highest; approx. 96%)",
+    icon: "cap",
+  },
+  {
+    title: "First Honors, BSIT 2nd Year",
+    description: "(S.Y. 2023–2024), GPA 3.54 | UM Digos College",
+    icon: "gold",
+  },
+  {
+    title: "Second Honors, BSIT 3rd Year",
+    description: "(S.Y. 2024–2025), GPA 3.47 | UM Digos College",
+    icon: "silver",
+  },
+  {
+    title: "Graduated Senior High School and Junior High School",
+    description: "with honors",
+    icon: "trophy",
+  },
+  {
+    title: "Built CHoDaMS:",
+    description:
+      "a multi-platform housing data management system with offline mobile sync",
+    icon: "home",
+  },
+  {
+    title: "Remote work with an international team",
+    description: "(internship and contractor roles)",
+    icon: "globe",
   },
 ];

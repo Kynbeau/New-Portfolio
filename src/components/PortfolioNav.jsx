@@ -13,7 +13,7 @@ const items = [
   },
   {
     to: "/certificates",
-    label: "Certifications",
+    label: "Achievements",
     end: true,
   },
   {
