@@ -14,6 +14,7 @@ export const CONTACT_EMAIL = "kent.andrey.aguhob@gmail.com";
 export const skillGroups = [
   {
     title: "Programming Languages",
+    code: "LNG",
     xp: 7,
     skills: [
       "HTML",
@@ -29,6 +30,7 @@ export const skillGroups = [
   },
   {
     title: "Frameworks & Libraries",
+    code: "FRM",
     xp: 7,
     skills: [
       "React",
@@ -41,6 +43,7 @@ export const skillGroups = [
   },
   {
     title: "Databases & SQL",
+    code: "SQL",
     xp: 6,
     skills: [
       "MySQL",
@@ -52,6 +55,7 @@ export const skillGroups = [
   },
   {
     title: "AI & Prompting",
+    code: "AI",
     xp: 6,
     skills: [
       "Prompt design and iteration",
@@ -63,6 +67,7 @@ export const skillGroups = [
   },
   {
     title: "Tools & Platforms",
+    code: "TLS",
     xp: 5,
     skills: [
       "Vite",
@@ -76,6 +81,7 @@ export const skillGroups = [
   },
   {
     title: "APIs & Integrations",
+    code: "API",
     xp: 5,
     skills: [
       "REST APIs",
@@ -89,6 +95,7 @@ export const skillGroups = [
   },
   {
     title: "Other Skills",
+    code: "SKL",
     xp: 5,
     skills: [
       "Requirements Analysis",
@@ -102,6 +109,7 @@ export const skillGroups = [
   },
   {
     title: "Core Competencies",
+    code: "COR",
     xp: 7,
     skills: [
       "Problem-Solving & Logical Thinking",
@@ -116,23 +124,41 @@ export const experience = [
     role: "Contractor, IT Developer & Systems Administrator",
     company: "ePathways / Exalt",
     period: "Oct 2026 - Present",
-    details:
-      "supports internal portals; turns staff feedback into requirements; dashboards and reports; tests on staging; ticket triage and documentation.",
+    tasks: [
+      "Support internal portals and turn staff feedback into requirements and acceptance criteria.",
+      "Define dashboard and reporting requirements, investigate discrepancies and verify fixes on staging.",
+      "Triage tickets, document resolutions and review AI-assisted drafts before use.",
+    ],
   },
   {
     role: "Digital Operations & Administrative Assistant (Intern)",
     company: "ePathways / Exalt Auckland Accommodation",
     period: "Mar - Jun 2026",
-    details:
-      "system testing, data entry and validation, email templates, social media, client inquiries.",
+    tasks: [
+      "Tested new system features, reported issues and verified requested changes.",
+      "Transferred and validated records in Excel, company systems and LazyMagnet.",
+      "Updated email templates, managed social media and answered client inquiries.",
+    ],
   },
-  { role: "Business Listing Associate", company: "Freelance", period: "2020" },
+  {
+    role: "Business Listing Associate",
+    company: "Freelance",
+    period: "2020",
+    tasks: [
+      "Collected and verified geographic location data for business listings.",
+      "Recorded coordinates and property information in spreadsheets.",
+      "Created and managed listings through Bing Places for Business.",
+    ],
+  },
 ];
 export const projects = [
   {
     title: "CHoDaMS",
     description:
       "City Housing Data Management System: React, Node.js, Laravel, Flutter, SQLite offline sync, role-based workflows",
+    detail:
+      "A housing data management system for administrators, validators and field staff. The mobile app saves surveys in SQLite while offline and syncs them with the central database when connectivity returns.",
+    stack: ["React", "Node.js", "Laravel", "Flutter", "MariaDB", "SQLite"],
     image: "/projectss/chodams.png",
     web: "https://github.com/kurisujon/chodams_web",
     mobile: "https://github.com/kurisujon/chodams_mobile",
@@ -140,10 +166,18 @@ export const projects = [
   {
     title: "Hotel de Luna",
     description: "hotel admin dashboard",
+    detail:
+      "A hotel administration dashboard for tracking room availability, clients, purchases and profit in one place.",
     image: "/projectss/hoteldeluna.jpg",
     web: "https://github.com/Kynbeau/Hoteldeluna",
   },
-  { title: "ProjectPulse", description: "task assignment app, Firebase" },
+  {
+    title: "ProjectPulse",
+    description: "task assignment app, Firebase",
+    detail:
+      "A student project and task assignment app for tracking deadlines and progress. Firebase handles authentication and data storage.",
+    stack: ["Android Studio", "XML", "Firebase"],
+  },
 ];
 
 // Use a title, description and icon for each unlock. A PDF file is optional.

@@ -1,3 +1,7 @@
+import GameMenu from "./GameMenu";
+import PlayerStats from "./PlayerStats";
+import ContinuePrompt from "./ContinuePrompt";
+import "./game-menu.css";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import Sidebar, { Resume } from "./Sidebar";
@@ -192,7 +196,7 @@ export function HomeSection() {
           </div>
         </div>
       </section>
-      <section className="about" id="about" tabIndex={-1}>
+      <section className="about hud-frame" id="about" tabIndex={-1}>
         <img src="/profile.jpg" alt={profile.name} width="160" height="160" />
         <div>
           <h2>About</h2>
@@ -208,6 +212,7 @@ export function HomeSection() {
         </div>
         <ProjectCard project={projects[0]} level={1} />
       </section>
+      <ContactSection />
     </div>
   );
 }
@@ -219,36 +224,39 @@ export function SkillsSection() {
       <p className="stat-key">
         Each bar is my self-rated XP level (out of 8) for that skill area.
       </p>
-      <div className="grid gap-5 md:grid-cols-2">
-        {skillGroups.map(({ title, skills, xp }) => (
-          <section className="skill-card" key={title}>
-            <header>
-              <h3>{title}</h3>
-              <strong aria-hidden="true">{xp} XP</strong>
-            </header>
-            <div
-              className="meter"
-              role="meter"
-              aria-label={`${title}: ${xp} out of ${maxXP} XP`}
-              aria-valuemin={0}
-              aria-valuemax={maxXP}
-              aria-valuenow={xp}
-            >
-              {Array.from({ length: maxXP }, (_, i) => (
-                <i key={i}>
-                  {i < xp && <b style={{ animationDelay: i * 85 + "ms" }} />}
-                </i>
-              ))}
-            </div>
-            <ul>
-              {skills.map((skill, i) => (
-                <li key={skill} style={{ animationDelay: i * 55 + "ms" }}>
-                  {skill}
-                </li>
-              ))}
-            </ul>
-          </section>
-        ))}
+      <div className="stats-layout">
+        <div className="stats-grid hud-frame">
+          {skillGroups.map(({ title, skills, xp }) => (
+            <section className="skill-card" key={title}>
+              <header>
+                <h3>{title}</h3>
+                <strong aria-hidden="true">{xp} XP</strong>
+              </header>
+              <div
+                className="meter"
+                role="meter"
+                aria-label={`${title}: ${xp} out of ${maxXP} XP`}
+                aria-valuemin={0}
+                aria-valuemax={maxXP}
+                aria-valuenow={xp}
+              >
+                {Array.from({ length: maxXP }, (_, i) => (
+                  <i key={i}>
+                    {i < xp && <b style={{ animationDelay: i * 85 + "ms" }} />}
+                  </i>
+                ))}
+              </div>
+              <ul>
+                {skills.map((skill, i) => (
+                  <li key={skill} style={{ animationDelay: i * 55 + "ms" }}>
+                    {skill}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+        <PlayerStats maxXP={maxXP} />
       </div>
     </div>
   );
@@ -258,7 +266,7 @@ export function AchievementsSection() {
   return (
     <section aria-labelledby="achievements-heading">
       <h2 id="achievements-heading">Achievements</h2>
-      <div className="achievement-grid">
+      <div className="achievement-grid hud-frame">
         {achievements.map(({ title, description, icon, file }, index) => (
           <article
             key={title}
@@ -292,24 +300,35 @@ export function AchievementsSection() {
 
 export function ExperienceSection() {
   return (
-    <div className="space-y-6">
-      <h2>Quest log</h2>
-      {experience.map((entry) => (
-        <article className="quest space-y-2" key={entry.role}>
-          <p>{entry.role}</p>
-          <strong>{entry.company}</strong> <span>({entry.period})</span>
-          {entry.details && <p>{entry.details}</p>}
-        </article>
-      ))}
-    </div>
+    <section className="game-section">
+      <h2>Quest Log</h2>
+      <GameMenu items={experience} kind="Quest">
+        {(entry, i) => (
+          <article className="quest-info">
+            <small>
+              Quest {String(i + 1).padStart(2, "0")} · {entry.period}
+            </small>
+            <h3>{entry.role}</h3>
+            <strong>{entry.company}</strong>
+            <ul>
+              {entry.tasks.map((task) => (
+                <li key={task}>{task}</li>
+              ))}
+            </ul>
+          </article>
+        )}
+      </GameMenu>
+    </section>
   );
 }
 export function ContactSection() {
   return (
-    <div className="space-y-6">
+    <section className="game-section">
       <h2>Contact</h2>
-      <Sidebar />
-      <ContactForm />
-    </div>
+      <ContinuePrompt>
+        <Sidebar />
+        <ContactForm />
+      </ContinuePrompt>
+    </section>
   );
 }

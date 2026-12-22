@@ -1,0 +1,374 @@
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor:
+      url("./pixel-arrow.svg") 2 2,
+      default;
+  }
+  body :is(a[href], button:enabled, [role="button"]) {
+    cursor:
+      url("./pixel-hand.svg") 12 12,
+      pointer;
+  }
+  body :is(input, textarea, [contenteditable="true"]) {
+    cursor: auto;
+  }
+}
+.hud-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.hud-controls button {
+  display: grid;
+  place-items: center;
+}
+.hud-controls svg {
+  width: 22px;
+  height: 22px;
+}
+.sound-switch[aria-pressed="false"] {
+  color: var(--quiet);
+}
+.sound-switch[aria-pressed="true"] {
+  color: var(--cyan);
+  border-color: currentColor;
+}
+.session-clock {
+  margin-right: 6px;
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+  font: 700 10px/1 monospace;
+  letter-spacing: 1px;
+  color: var(--quiet);
+  white-space: nowrap;
+}
+.session-clock b {
+  font-size: 17px;
+  color: var(--cyan);
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 901px) and (max-width: 1020px) {
+  .arcade .bar {
+    gap: 12px;
+  }
+  .arcade .bar nav {
+    gap: 14px;
+    font-size: 13px;
+  }
+  .session-clock {
+    font-size: 9px;
+  }
+}
+@media (max-width: 650px) {
+  .hud-controls {
+    gap: 7px;
+  }
+  .hud-controls button {
+    width: 36px;
+    height: 36px;
+  }
+  .session-clock {
+    margin-right: 2px;
+    font-size: 9px;
+    letter-spacing: 0.4px;
+  }
+  .session-clock b {
+    font-size: 15px;
+  }
+}
+@media (max-width: 385px) {
+  .arcade .brand {
+    font-size: 22px;
+    gap: 6px;
+  }
+  .brand img {
+    width: 26px;
+  }
+  .session-clock {
+    font-size: 8px;
+  }
+}
+
+:root {
+  --hud-glow: color-mix(in srgb, var(--cyan) 28%, transparent);
+  --line: linear-gradient(currentColor, currentColor);
+}
+.arcade
+  :is(button, .actions a, .bar nav a, .bar .brand, .contact-links a[download]) {
+  position: relative;
+  transition:
+    box-shadow 0.16s,
+    border-color 0.16s;
+}
+.arcade
+  :is(
+    .actions a,
+    .bar nav a,
+    .hud-controls button,
+    .menu-entry[aria-expanded="false"],
+    .contact-links a[download]
+  ) {
+  box-shadow: none;
+}
+.arcade .bar nav a[aria-current] {
+  border-color: transparent;
+  color: var(--cyan);
+  text-shadow: 0 0 9px var(--hud-glow);
+}
+.arcade .bar nav a[aria-current]::after {
+  opacity: 0.6;
+  transform: none;
+}
+.arcade
+  :is(
+    button:enabled,
+    .actions a,
+    .bar nav a,
+    .bar .brand,
+    .contact-links a[download]
+  )::after,
+.hud-flash {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  pointer-events: none;
+  color: var(--cyan);
+  background:
+    var(--line) left top/8px 1.5px,
+    var(--line) left top/1.5px 8px,
+    var(--line) right top/8px 1.5px,
+    var(--line) right top/1.5px 8px,
+    var(--line) left bottom/8px 1.5px,
+    var(--line) left bottom/1.5px 8px,
+    var(--line) right bottom/8px 1.5px,
+    var(--line) right bottom/1.5px 8px;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.08, 1.2);
+  transition:
+    opacity 0.16s,
+    transform 0.18s ease-out;
+}
+.arcade .bar nav a[href]::after {
+  inset: 1px -5px;
+}
+.arcade .hud-controls button:enabled::after {
+  inset: -2px;
+}
+.arcade .actions a[href]::after {
+  color: #63f6ff;
+}
+.arcade
+  :is(
+    button:enabled,
+    .actions a,
+    .bar nav a,
+    .bar .brand,
+    .contact-links a[download]
+  ):is(:hover, :focus-visible) {
+  transform: none;
+  filter: none;
+  text-decoration: none;
+  box-shadow:
+    0 0 15px var(--hud-glow),
+    inset 0 0 9px var(--hud-glow);
+}
+.arcade
+  :is(
+    button:enabled,
+    .actions a,
+    .bar nav a,
+    .bar .brand,
+    .contact-links a[download]
+  ):is(:hover, :focus-visible)::after {
+  opacity: 1;
+  transform: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .arcade
+    :is(
+      button:enabled,
+      .actions a,
+      .bar nav a,
+      .bar .brand,
+      .contact-links a[download]
+    ):hover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 0;
+    background: linear-gradient(transparent, #54ecff36 85%, #75fbff99)
+      center/100% 22% no-repeat;
+    animation: hud-scan 0.46s ease-out both;
+  }
+}
+@keyframes hud-scan {
+  from {
+    background-position: 50% 0;
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+  }
+  to {
+    background-position: 50% 100%;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .arcade :is(button:enabled, .actions a):active {
+    translate: 0 1px;
+  }
+}
+.hud-ping,
+.hud-flash,
+.theme-wave {
+  position: fixed;
+  z-index: 112;
+  pointer-events: none;
+}
+.hud-ping {
+  color: var(--cyan);
+}
+.hud-ping::after {
+  content: "";
+  position: absolute;
+  inset: -27px;
+  border: 1px solid;
+  border-radius: 50%;
+  box-shadow: 0 0 7px var(--hud-glow);
+  animation: radar 0.35s ease-out both;
+}
+.hud-ping i {
+  position: absolute;
+  width: 8px;
+  height: 1px;
+  background: currentColor;
+  animation: scatter 0.31s ease-out both;
+}
+.hud-ping i:nth-child(even) {
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  color: var(--pink);
+  animation-duration: 0.23s;
+}
+@keyframes radar {
+  from {
+    transform: scale(0.18);
+  }
+  to {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+@keyframes scatter {
+  from {
+    transform: rotate(var(--angle)) translateX(6px);
+  }
+  to {
+    transform: rotate(var(--angle)) translateX(37px);
+    opacity: 0;
+  }
+}
+.hud-flash {
+  inset: auto;
+  transform: none;
+  filter: drop-shadow(0 0 3px var(--cyan));
+  animation: lock-on 0.24s ease-out both;
+}
+.hud-flash::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 30%,
+    #ff337766 31% 36%,
+    #51ecff68 39% 47%,
+    transparent 48%
+  );
+  animation: split-signal 0.18s steps(4) both;
+}
+@keyframes lock-on {
+  from {
+    opacity: 1;
+    color: white;
+  }
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes split-signal {
+  from {
+    transform: translate(-3px, -25%);
+  }
+  50% {
+    transform: translate(4px, 10%);
+  }
+  to {
+    transform: translate(-1px, 40%);
+    opacity: 0;
+  }
+}
+.theme-wave {
+  inset: 0;
+  z-index: 120;
+  background: repeating-linear-gradient(#101027 0 2px, #161633 2px 4px);
+  box-shadow:
+    0 2px #a3ffff,
+    0 4px #ff4289,
+    0 8px 24px #43eaff99,
+    0 -2px #45cfff;
+}
+.theme-wave::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent 43%,
+    #3bc7dd30 49%,
+    #76faff 50%,
+    #ea397e 50.5%,
+    transparent 51%
+  );
+  animation: power-cycle var(--cycle-ms) linear both;
+}
+@keyframes power-cycle {
+  0%,
+  44%,
+  65%,
+  100% {
+    opacity: 0;
+  }
+  48%,
+  58% {
+    opacity: 0.85;
+    transform: translateY(3px);
+  }
+  53%,
+  61% {
+    opacity: 0.12;
+    transform: translateY(-4px);
+  }
+}
+@media (max-width: 650px) {
+  .arcade .bar nav a[href]::after {
+    inset: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-flash,
+  .hud-ping,
+  .theme-wave {
+    display: none;
+  }
+  .arcade :is(button, .actions a):hover {
+    transform: none;
+    filter: none;
+  }
+}

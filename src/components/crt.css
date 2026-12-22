@@ -1,0 +1,121 @@
+/* Static CRT glass. No animated filters or additional canvas passes. */
+.arcade {
+  --scan: #1c104009;
+  --dots: #59489866;
+  --bloom: #412ca516;
+  --split: 0.42px;
+}
+.dark .arcade {
+  --scan: #04011810;
+  --dots: #a29df361;
+  --bloom: #65eeff30;
+  --split: 0.8px;
+}
+.arcade::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  background: repeating-linear-gradient(transparent 0 3px, var(--scan) 3px 4px);
+}
+.arcade :is(.brand, .session-clock b, .bar nav [aria-current], .titles span) {
+  text-shadow: 0 0 10px var(--bloom);
+}
+.arcade .bio h1 {
+  text-shadow:
+    -1px 0 #ff52bd,
+    1px 0 #65eeff,
+    0 4px #443378,
+    0 0 18px #9b89ff38;
+}
+.arcade h2 {
+  text-shadow:
+    calc(-1 * var(--split)) 0 var(--pink),
+    var(--split) 0 var(--cyan),
+    0 0 12px var(--bloom);
+}
+.arcade .hud-frame::before,
+.level::after {
+  outline: 2px dotted var(--dots);
+  outline-offset: -2px;
+}
+.level::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  --dots: #bcbaff70;
+}
+.arcade :focus-visible {
+  outline: 3px solid #5320ad;
+  outline-offset: 3px;
+}
+.dark .arcade :focus-visible,
+.arcade .level :focus-visible,
+.boot :focus-visible {
+  outline-color: #fff1a9;
+}
+.titles.offscreen span {
+  animation-play-state: paused;
+}
+.sound-group {
+  display: flex;
+  position: relative;
+}
+.hud-controls .volume-button {
+  width: 28px;
+  border-left: 0;
+  color: var(--cyan);
+}
+.volume-button svg {
+  width: 16px;
+}
+.volume-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 6px;
+  width: 208px;
+  padding: 14px;
+  color: var(--fg);
+  background: var(--panel);
+  border: 2px solid var(--cyan);
+  box-shadow: 4px 4px var(--edge);
+  font: var(--pixel);
+}
+.volume-panel b {
+  color: var(--cyan);
+}
+.volume-panel input {
+  width: 100%;
+  grid-column: 1/-1;
+  height: 32px;
+  accent-color: var(--cyan);
+}
+@media (max-width: 365px) {
+  .session-clock {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (max-width: 1060px) {
+  .arcade .bar {
+    gap: 12px;
+  }
+  .arcade .bar nav {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .session-clock {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .arcade::after {
+    display: none;
+  }
+}

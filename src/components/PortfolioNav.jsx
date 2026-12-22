@@ -18,7 +18,7 @@ const items = [
   },
   {
     to: "/experience",
-    label: "Quest log",
+    label: "Quest Log",
     end: true,
   },
   {
