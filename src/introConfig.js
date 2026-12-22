@@ -1,13 +1,25 @@
-// Times in milliseconds. The final 500 ms are reserved for the door transition.
+// All times in ms. The intro duration is the sum of the successive cues.
 export const intro = {
-  durationMs: 5650,
+  loaderMs: 1600,
+  goMs: 540,
+  unlockMs: 580,
+  doorMs: 450,
+  ko: {
+    flashFrames: 3,
+    freezeMs: 190,
+    shakeMs: 180,
+    shakePx: 5,
+    slamMs: 210,
+    holdMs: 700,
+    fadeMs: 140,
+  },
   // Canvas coordinates in the 240 x 90 intro. Entry ends at chargeStart.
   flight: {
-    entryMs: 920,
+    entryMs: 560,
     start: [-32, -32],
     swoop: [28, 57],
     hover: [66, 18],
-    exitDelayMs: 185,
+    exitDelayMs: 75,
     exitMs: 830,
     climb: [162, 22],
     end: [270, -52],
@@ -19,11 +31,10 @@ export const intro = {
     driftMs: 5800,
   },
   attack: {
-    chargeStart: 2700,
-    chargeMs: 600,
+    chargeStart: 1070,
+    chargeMs: 800,
     beamMs: 460,
-    shakeMs: 300,
-    deletedMs: 720,
+    deletedMs: 550,
   },
   colors: {
     hair: "#161d38",
@@ -36,10 +47,11 @@ export const intro = {
     danger: "#ff517b",
   },
   text: {
-    loading: "LOADING",
     infected: "SYSTEM INFECTED...",
     arrived: "HERO ARRIVED",
     blast: "DELETE BLAST!",
+    knockout: "K.O.!",
+    perfect: "PERFECT!",
     defeated: "VIRUS DELETED",
     unlocked: "LEVEL 1: PORTFOLIO UNLOCKED",
   },

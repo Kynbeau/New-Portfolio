@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import ArcadeControls from "./components/ArcadeControls";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Link, useLocation, Navigate, Route, Routes } from "react-router-dom";
 
 import PortfolioNav from "./components/PortfolioNav";
@@ -23,7 +24,7 @@ function App() {
       return true;
     }
   });
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
     try {
       localStorage.setItem("theme", dark ? "dark" : "light");
@@ -45,13 +46,17 @@ function App() {
     if (!window.IntersectionObserver) return;
     const observer = new IntersectionObserver((entries) => {
       for (const entry of entries) {
+        if (entry.target.matches(".titles")) {
+          entry.target.classList.toggle("offscreen", !entry.isIntersecting);
+          continue;
+        }
         if (!entry.isIntersecting) continue;
         entry.target.classList.add("revealed");
         observer.unobserve(entry.target);
       }
     });
     document
-      .querySelectorAll("main h2, .skill-card, .quest, .achievement")
+      .querySelectorAll("main h2, .skill-card, .quest, .achievement, .titles")
       .forEach((node) => observer.observe(node));
     return () => observer.disconnect();
   }, [pathname]);
@@ -65,16 +70,13 @@ function App() {
           <header className="bar">
             <Link to="/" className="brand">
               <img alt="" width="34" height="30" src="/favicon.svg" />
-              Kent.dev
+              Ken.dev
             </Link>
             <PortfolioNav />
-            <button
-              className="theme"
-              aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-              onClick={() => setDark(!dark)}
-            >
-              {dark ? "☀" : "☾"}
-            </button>
+            <ArcadeControls
+              dark={dark}
+              onSwitch={() => setDark((value) => !value)}
+            />
           </header>
           <main key={pathname} id="main" tabIndex={-1}>
             <Routes>

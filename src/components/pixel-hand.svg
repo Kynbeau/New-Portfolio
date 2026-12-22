@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+  <defs><filter id="halo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.2"/></filter>
+  <path id="lock" d="M3 9V5L5 3H9M15 3H19L21 5V9M21 15V19L19 21H15M9 21H5L3 19V15"/></defs>
+  <g fill="none" stroke="#4ffaff" stroke-width="3.4">
+    <use href="#lock" filter="url(#halo)"/>
+    <use href="#lock" stroke="#09152b"/>
+    <use href="#lock" stroke-width="1.5"/>
+  </g>
+  <circle cx="12" cy="12" r="2" fill="#4ffaff" stroke="#09152b"/>
+</svg>

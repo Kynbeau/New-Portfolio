@@ -1,12 +1,15 @@
+import GameMenu from "./GameMenu";
 import ProjectCard from "./ProjectCard";
 import { projects } from "../data/portfolio";
 export default function ProjectsPage() {
   return (
-    <div className="space-y-6">
+    <section className="game-section">
       <h2>Levels</h2>
-      {projects.map((project, i) => (
-        <ProjectCard key={project.title} project={project} level={i + 1} />
-      ))}
-    </div>
+      <GameMenu items={projects} kind="Level">
+        {(project, i) => (
+          <ProjectCard project={project} level={i + 1} detailed />
+        )}
+      </GameMenu>
+    </section>
   );
 }

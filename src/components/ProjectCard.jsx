@@ -1,4 +1,4 @@
-export default function ProjectCard({ project, level }) {
+export default function ProjectCard({ project, level, detailed = false }) {
   const { title, description, image, web, mobile } = project;
   return (
     <article className="feature">
@@ -21,7 +21,14 @@ export default function ProjectCard({ project, level }) {
       <div>
         <small>Level {String(level).padStart(2, "0")}</small>
         <h3>{title}</h3>
-        <p>{description}</p>
+        <p>{detailed ? project.detail : description}</p>
+        {detailed && project.stack && (
+          <ul className="level-stack">
+            {project.stack.map((tool) => (
+              <li key={tool}>{tool}</li>
+            ))}
+          </ul>
+        )}
         {web && (
           <div className="repos">
             <a href={web}>{mobile ? "Web repository" : "GitHub"} ↗</a>

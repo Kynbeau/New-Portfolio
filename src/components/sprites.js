@@ -1,3 +1,4 @@
+import { drawFrame, palette } from "./hudArt";
 import { intro } from "../introConfig";
 const colors = {
   H: intro.colors.hair,
@@ -34,86 +35,20 @@ export function sprite(ctx, rows, x, y, scale = 1) {
   );
 }
 
-export const virus = [
-  "..rr........rr..",
-  "..prr......rrp..",
-  "....rrrrrrrr....",
-  "rr.rrpppprrrr.rr",
-  ".rrrprrrrrrrdrr.",
-  "..rkkkrrrrkkkd..",
-  "..rrkwkrrkwkrd..",
-  "rrdrkkkrrkkkrdrr",
-  "..drrrrrrrrrdd..",
-  "..rddrkkkkrddr..",
-  ".rr.dddddddd.rr.",
-  "rr..rr....rr..rr",
-  "....r......r....",
-];
-
-// The head leads the torso, with both boots tucked behind the thruster.
-const flightPose = [
-  "......kk..kk....",
-  "....kJHHkkHHkk..",
-  "...kJHHHHHHHHkk.",
-  "..kkHHHHHHHHHHkk",
-  "...kHkkHkkHkkk..",
-  "...kkHkfkkfffk..",
-  "...kCkkfwwkkwkk.",
-  "..kkCksfkkmkmmk.",
-  ".kkvkkkssffsfk..",
-  "kCCkbvvvvvvkk...",
-  "kCtkvbvvbbbk....",
-  "kCtkbvbkbvmk....",
-  "kttkbbkvvvvksk..",
-  ".kkkbbbksskkkk..",
-  "...ktttkkkk.....",
-  "..khhhhhhkk.....",
-  "kmhkkkhhhk......",
-  "kkk.kmmkk.......",
-  "....kkk.........",
-];
-const patch = [
-  "kkkkkkkkk",
-  "kwkwkkwkk",
-  "kwkwkwkwk",
-  "kwwkkwwwk",
-  "kwkwkwkwk",
-  "kwkwkwkwk",
-];
-
-export function flyingHero(c, x, y, scale, ms, boost = 0) {
-  const tick = Math.floor(ms / 80);
-  const length = scale * (3 + boost * 2) + ((tick * 7) % 5);
+export function flyingHero(c, x, y, scale, ms, boost = 0, pose = "idle") {
+  const size = scale * 20;
+  const left = x - scale * 2;
+  const tick = Math.floor(ms / (pose === "fire" ? 55 : 130));
+  const frame = tick % (pose === "idle" ? 4 : 2);
   c.save();
-  c.translate(Math.round(x), Math.round(y));
-  c.fillStyle = intro.colors.flame;
-  c.shadowColor = intro.colors.flame;
-  c.shadowBlur = scale * 2;
-  const nozzle = 13 * scale;
-  // A stepped exhaust cone points away from the direction of travel.
-  for (let i = 0; i < length; i++) {
-    const width = Math.ceil((1 - i / length) * scale * 1.8);
-    const dx = Math.round(scale - i * (0.65 + boost));
-    c.fillStyle = intro.colors.flame;
-    c.fillRect(dx, nozzle + i, width, 1);
-    if (i < length * 0.6) {
-      c.fillStyle = "#edffff";
-      c.fillRect(dx + 1, nozzle + i, 1, 1);
-    }
-  }
-  c.shadowBlur = 0;
-  c.fillStyle = intro.colors.flame;
+  c.fillStyle = palette.cyan;
   for (let i = 0; i < 8; i++) {
     const age = (ms / (430 + 29 * i) + i * 0.381) % 1;
-    const sparkX =
-      scale - (3 + boost * 4 + age * (5 + (i % 4) + boost * 8)) * scale;
-    const sparkY = nozzle + (2 + age * (3 + ((i * 5) % 7))) * scale;
     c.globalAlpha = 1 - age;
-    const size = age < 0.4 ? 2 : 1;
-    c.fillRect(Math.round(sparkX), Math.round(sparkY), size, size);
+    const dx = left + scale * (2 - age * (4 + (i % 4) + boost * 10));
+    const dy = y + scale * (14 + age * (4 + (i % 6)));
+    c.fillRect(Math.round(dx), Math.round(dy), age < 0.4 ? 1.5 : 1, 1);
   }
-  c.globalAlpha = 1;
-  sprite(c, flightPose, 0, 0, scale);
-  sprite(c, patch, 7 * scale, 10 * scale);
   c.restore();
+  drawFrame(c, pose, frame, left, y, size);
 }

@@ -1,0 +1,218 @@
+.boot.final-only {
+  --boot-bg: #0c0a1b;
+  --boot-accent: #65ffd1;
+  text-align: center;
+}
+.boot .startup:not([hidden]) ~ .fight-stage,
+.boot.struck .ko-audio {
+  visibility: hidden;
+}
+.fight-stage {
+  position: relative;
+  width: min(92vw, 760px, 158dvh);
+}
+.fight-stage canvas {
+  width: 100%;
+  display: block;
+}
+.fight-stage ~ p {
+  min-height: 1.35em;
+  text-align: center;
+}
+.battle-shout {
+  position: absolute;
+  left: var(--hero-x);
+  bottom: calc(100% - var(--hero-y) + 14px);
+  translate: -66% 0;
+  color: #121129;
+  background: #fffbe8;
+  padding: 0.38em 0.7em;
+  font-size: clamp(14px, min(4vw, 6vh), 32px);
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow:
+    4px 0 #fffbe8,
+    -4px 0 #fffbe8,
+    0 4px #fffbe8,
+    0 -4px #fffbe8,
+    0 8px #46e3ef;
+  transform-origin: 66% 100%;
+  animation: shout-pop 280ms both;
+}
+.battle-shout:after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 66%;
+  width: 16px;
+  height: 14px;
+  background: #fffbe8;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 40%,
+    70% 40%,
+    70% 70%,
+    40% 70%,
+    40% 100%,
+    0 100%
+  );
+}
+@keyframes shout-pop {
+  from {
+    transform: scale(0.45);
+  }
+  38% {
+    transform: scale(1.13) rotate(-3deg);
+  }
+  55% {
+    transform: translateX(3px) rotate(2deg);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+  85% {
+    transform: translateX(2px);
+  }
+  to {
+    transform: none;
+  }
+}
+.boot.impact-flash:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: white;
+  pointer-events: none;
+  z-index: 1;
+}
+.boot button {
+  z-index: 2;
+}
+.impact-shake .fight-stage {
+  animation: impact-jolt 75ms steps(2) infinite;
+}
+@keyframes impact-jolt {
+  0%,
+  100% {
+    transform: translate(var(--shake), calc(-0.5 * var(--shake)));
+  }
+  50% {
+    transform: translate(calc(-1 * var(--shake)), var(--shake));
+  }
+}
+.ko-art:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    ellipse,
+    #28113bfa 5%,
+    #140d26ee 40%,
+    #0c0a1b77 85%
+  );
+  overflow: hidden;
+  pointer-events: none;
+  animation: ko-out var(--fade) ease-in var(--hold-end) forwards;
+}
+.ko-art strong {
+  position: relative;
+  color: #fff6c4;
+  line-height: 1;
+  font-size: min(29vw, 41dvh, 260px);
+  letter-spacing: -0.065em;
+  padding-right: 0.065em;
+  text-shadow:
+    -0.036em 0.015em #ff375e,
+    0.036em -0.012em #2ef4ff,
+    0 0.068em #bf265f;
+  animation:
+    ko-slam var(--slam) ease-out both,
+    ko-break 480ms steps(1) var(--slam) infinite;
+}
+.ko-art small {
+  position: absolute;
+  top: calc(50% + min(16vw, 22dvh, 144px));
+  background: var(--boot-accent);
+  box-shadow: 4px 4px #047684;
+  padding: 0.08em 0.7em;
+  letter-spacing: 0.09em;
+  color: #101123;
+  font-size: clamp(17px, min(5vw, 6dvh), 38px);
+  transform: rotate(-4deg);
+  animation: ko-slam var(--slam) ease-out both;
+}
+.ko-burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+.ko-burst i {
+  position: absolute;
+  width: clamp(5px, 1vw, 12px);
+  aspect-ratio: 1;
+  background: currentColor;
+  color: #ffce4b;
+  box-shadow: 0 0 10px currentColor;
+  animation: ko-spark 0.58s steps(12) both;
+}
+.ko-burst i:nth-child(3n + 1) {
+  color: var(--boot-danger);
+}
+.ko-burst i:nth-child(3n + 2) {
+  color: var(--boot-accent);
+}
+@keyframes ko-spark {
+  from {
+    transform: rotate(var(--angle)) translateX(5vmin);
+  }
+  to {
+    transform: rotate(var(--angle)) translateX(var(--distance)) scale(0.35);
+    opacity: 0;
+  }
+}
+@keyframes ko-slam {
+  from {
+    scale: 2.3;
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  60% {
+    scale: 0.89;
+  }
+  82% {
+    scale: 1.06;
+  }
+  to {
+    scale: 1;
+  }
+}
+@keyframes ko-break {
+  12% {
+    text-shadow:
+      -0.068em -0.015em #ff375e,
+      0.055em 0.02em #2ef4ff,
+      0 0.068em #bf265f;
+  }
+  20%,
+  100% {
+    text-shadow:
+      -0.036em 0.015em #ff375e,
+      0.036em -0.012em #2ef4ff,
+      0 0.068em #bf265f;
+  }
+}
+@keyframes ko-out {
+  to {
+    opacity: 0;
+  }
+}
+
+.boot.final-only .still-pair {
+  width: min(72vw, 320px);
+  height: auto;
+  margin: auto auto 1rem;
+}
