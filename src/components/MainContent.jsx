@@ -212,27 +212,31 @@ export function HomeSection() {
   );
 }
 export function SkillsSection() {
-  const groups = skillGroups;
-  const max = Math.max(...groups.map((group) => group.skills.length));
+  const maxXP = 8;
   return (
     <div className="space-y-6">
       <h2>Stats</h2>
       <p className="stat-key">
-        Each lit segment represents one skill or tool in my toolkit.
+        Each bar is my self-rated XP level (out of 8) for that skill area.
       </p>
       <div className="grid gap-5 md:grid-cols-2">
-        {groups.map(({ title, skills }) => (
+        {skillGroups.map(({ title, skills, xp }) => (
           <section className="skill-card" key={title}>
             <header>
               <h3>{title}</h3>
-              <strong>{skills.length} XP</strong>
+              <strong aria-hidden="true">{xp} XP</strong>
             </header>
-            <div className="meter" aria-hidden="true">
-              {Array.from({ length: max }, (_, i) => (
+            <div
+              className="meter"
+              role="meter"
+              aria-label={`${title}: ${xp} out of ${maxXP} XP`}
+              aria-valuemin={0}
+              aria-valuemax={maxXP}
+              aria-valuenow={xp}
+            >
+              {Array.from({ length: maxXP }, (_, i) => (
                 <i key={i}>
-                  {i < skills.length && (
-                    <b style={{ animationDelay: i * 55 + "ms" }} />
-                  )}
+                  {i < xp && <b style={{ animationDelay: i * 85 + "ms" }} />}
                 </i>
               ))}
             </div>

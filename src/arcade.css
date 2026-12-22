@@ -591,7 +591,7 @@ h1 {
 .quest:nth-child(even) {
   --tone: var(--pink);
 }
-.skill-card:nth-child(3n) {
+.skill-card:nth-child(3n + 1) {
   --tone: var(--cyan);
 }
 .skill-card header {
@@ -632,6 +632,7 @@ h1 {
   flex-wrap: wrap;
 }
 .skill-card li {
+  overflow-wrap: anywhere;
   font: 600 13px/1.5 system-ui;
   border: 1px solid var(--edge);
   background: var(--bg);
@@ -679,6 +680,14 @@ h1 {
     transform: translateY(-5px);
   }
 }
+@keyframes xp-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
 @keyframes acquire {
   from {
     transform: translateY(6px);
@@ -697,8 +706,12 @@ h1 {
   .paused .titles span {
     animation-play-state: paused;
   }
+  .skill-card.revealed .meter b {
+    transform-origin: left;
+    animation: xp-fill 85ms linear both;
+  }
   .revealed:is(.quest, .skill-card),
-  .skill-card.revealed :is(li, b) {
+  .skill-card.revealed li {
     animation: acquire 0.32s both;
   }
   :is(.feature, .skill-card, .quest, .arcade button, .actions a, main li > a) {
