@@ -150,6 +150,13 @@
     opacity 0.16s,
     transform 0.18s ease-out;
 }
+@media (max-width: 760px) {
+  /* Let brackets animate into the 18px gutter without widening the page. */
+  .arcade button.menu-entry {
+    overflow: clip;
+    overflow-clip-margin: 16px;
+  }
+}
 .arcade .bar nav a[href]::after {
   inset: 1px -5px;
 }

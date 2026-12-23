@@ -1,0 +1,113 @@
+/* Keep the display face at its native weight, including inside strong tags. */
+.arcade :is(.brand, h1, h2, h3, .prompt-wrap p, .menu-entry strong),
+.boot :is(.boot-title, .ko-art strong, .battle-shout) {
+  font-family: var(--display-font);
+  font-weight: 400;
+  font-synthesis: none;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+  letter-spacing: normal;
+}
+.arcade .bio h1 {
+  font-size: clamp(40px, 4.7vw, 60px);
+}
+.arcade main h2 {
+  font-size: clamp(30px, 3.2vw, 40px);
+}
+.arcade .brand {
+  font-size: 30px;
+}
+.arcade :is(.skill-card h3, .achievement h3, .menu-entry strong) {
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+.boot :is(.boot-title, .ko-art strong) {
+  text-shadow:
+    -2px 0 #ff355e,
+    2px 0 #228bff,
+    0 0 16px #877aff66;
+}
+
+/* HUD labels are uppercase through styling only. */
+.arcade
+  :is(
+    nav a,
+    button,
+    a:not(.brand),
+    .session-clock,
+    .volume-panel,
+    .skill-card strong,
+    .skill-card li,
+    .level-stack li,
+    .award-status,
+    .feature small,
+    .menu-entry small,
+    .quest-info small,
+    .player-header p,
+    .player-panel dt b,
+    .player-panel dd,
+    label
+  ),
+.boot :is(.boot-hud, .boot-hud b, .go-stage span, .ko-art small, button, p),
+.boot.final-only {
+  font-family: var(--hud-font);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.055em;
+}
+.arcade .menu-entry strong {
+  text-transform: none;
+}
+.arcade :is(.session-clock b, .volume-panel b),
+.boot .boot-hud b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.arcade :is(.session-clock, .boot-hud) {
+  letter-spacing: 0.04em;
+}
+.arcade .bio .headline,
+.arcade .titles {
+  font-family: var(--hud-font);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+.arcade .bio .headline {
+  font-size: clamp(18px, 1.9vw, 24px);
+}
+.arcade .bar nav a {
+  letter-spacing: 0.04em;
+}
+@media (max-width: 900px) {
+  .arcade .bio h1 {
+    font-size: 6vw;
+  }
+}
+@media (max-width: 650px) {
+  .arcade .bio h1 {
+    font-size: min(10vw, 48px);
+  }
+  .arcade .actions a {
+    font-size: 13px;
+  }
+  .arcade .brand {
+    font-size: 25px;
+  }
+  .arcade .bar nav a {
+    letter-spacing: 0.02em;
+  }
+  .arcade .session-clock {
+    letter-spacing: 0.01em;
+  }
+}
+@media (max-width: 380px) {
+  .arcade .bar nav a {
+    font-size: 12px;
+  }
+  .arcade .actions a {
+    font-size: 12px;
+  }
+  .arcade .brand {
+    font-size: 22px;
+  }
+}

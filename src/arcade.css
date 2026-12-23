@@ -1,7 +1,13 @@
 @font-face {
-  font-family: Pixel;
-  src: url("/fonts/pixel.woff2");
-  font-weight: 700;
+  font-family: "Jersey 15";
+  src: url("/fonts/jersey-15-latin.woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: Rajdhani;
+  src: url("/fonts/rajdhani-latin.woff2") format("woff2");
+  font-weight: 600;
   font-display: swap;
 }
 :root {
@@ -11,7 +17,9 @@
   --fg: #21193c;
   --quiet: #524d70;
   --accent: #006951;
-  --pixel: 700 1rem Pixel, monospace;
+  --display-font: "Jersey 15", Impact, monospace;
+  --hud-font: Rajdhani, "Arial Narrow", sans-serif;
+  --pixel: 400 1rem var(--display-font);
 }
 .dark {
   --bg: #0e0d1c;
