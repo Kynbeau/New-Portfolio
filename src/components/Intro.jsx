@@ -61,7 +61,7 @@ function position(t) {
 
 function charge(c, rect, x, y, progress) {
   c.save();
-  c.font = "bold 9px Pixel, monospace";
+  c.font = "600 9px Rajdhani, monospace";
   c.textAlign = "center";
   c.textBaseline = "middle";
   c.fillStyle = colors.orb;
@@ -88,7 +88,7 @@ function charge(c, rect, x, y, progress) {
 
 function enemyHUD(c, x, hit) {
   c.save();
-  c.font = "bold 8px Pixel, monospace";
+  c.font = "600 8px Rajdhani, monospace";
   c.fillStyle = hit >= 115 ? palette.cyan : palette.ice;
   c.textAlign = "center";
   c.fillText(hit >= 115 ? "K.O." : "VIRUS.EXE", x, 10);

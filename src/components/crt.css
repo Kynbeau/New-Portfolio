@@ -3,13 +3,13 @@
   --scan: #1c104009;
   --dots: #59489866;
   --bloom: #412ca516;
-  --split: 0.42px;
+  --split: 1px;
 }
 .dark .arcade {
   --scan: #04011810;
   --dots: #a29df361;
   --bloom: #65eeff30;
-  --split: 0.8px;
+  --split: 1px;
 }
 .arcade::after {
   content: "";
@@ -24,15 +24,16 @@
 }
 .arcade .bio h1 {
   text-shadow:
-    -1px 0 #ff52bd,
-    1px 0 #65eeff,
+    -1px 0 #ff476b,
+    1px 0 #439bff,
     0 4px #443378,
     0 0 18px #9b89ff38;
 }
-.arcade h2 {
+.arcade h2,
+.arcade .prompt-wrap p {
   text-shadow:
-    calc(-1 * var(--split)) 0 var(--pink),
-    var(--split) 0 var(--cyan),
+    calc(-1 * var(--split)) 0 #ff365d9c,
+    var(--split) 0 #187cffaa,
     0 0 12px var(--bloom);
 }
 .arcade .hud-frame::before,
